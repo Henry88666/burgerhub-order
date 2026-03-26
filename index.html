@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔥 BurgerHub — 在线点餐</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;900&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red:    #E8002D;
+  --red2:   #FF4500;
+  --yellow: #FFD100;
+  --cream:  #FFF8E7;
+  --white:  #FFFFFF;
+  --dark:   #1A1A1A;
+  --gray-1: #333333;
+  --gray-2: #666666;
+  --gray-3: #999999;
+  --gray-4: #CCCCCC;
+  --gray-5: #F5F5F5;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.16);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-xs: 6px;
+  --font: 'Noto Sans SC', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font);
+  background:var(--cream);
+  color:var(--dark);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:3px}
+
+/* ─── Header ─────────────────────────────────────────────────── */
+.header{
+  background:var(--white);
+  border-bottom:3px solid var(--red);
+  padding:0 24px;
+  height:64px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:200;
+  box-shadow:var(--shadow-sm);
+}
+.logo{
+  display:flex;align-items:center;gap:8px;
+  font-family:'Nunito',sans-serif;
+  font-size:22px;font-weight:900;
+}
+.logo-icon{
+  width:40px;height:40px;
+  background:linear-gradient(135deg,var(--red),var(--red2));
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:18px;
+}
+.logo-text{color:var(--red)}
+.logo-sub{color:var(--yellow)}
+.header-nav{display:flex;align-items:center;gap:20px}
+.header-nav a{
+  font-size:14px;font-weight:600;color:var(--gray-1);
+  text-decoration:none;transition:color 0.2s;
+}
+.header-nav a:hover{color:var(--red)}
+.cart-btn{
+  position:relative;
+  padding:10px 18px;
+  background:linear-gradient(135deg,var(--red),var(--red2));
+  color:var(--white);border:none;border-radius:var(--radius-sm);
+  font-family:var(--font);font-size:14px;font-weight:700;
+  cursor:pointer;display:flex;align-items:center;gap:8px;
+  box-shadow:0 4px 12px rgba(232,0,45,0.3);
+  transition:all 0.2s;
+}
+.cart-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(232,0,45,0.4)}
+.cart-badge{
+  position:absolute;top:-6px;right:-6px;
+  min-width:20px;height:20px;
+  background:var(--yellow);color:var(--dark);
+  border-radius:50%;font-size:11px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;
+  padding:0 4px;
+  border:2px solid var(--white);
+}
+.cart-badge.hidden{display:none}
+
+/* ─── Hero ─────────────────────────────────────────────────── */
+.hero{
+  height:280px;
+  background:linear-gradient(135deg,#1A1A1A 0%,#3A1010 50%,#1A1A1A 100%);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-bg-burger{
+  position:absolute;right:-40px;top:-40px;
+  width:420px;height:360px;
+  opacity:0.08;
+}
+.hero-content{
+  position:relative;z-index:2;
+  padding:0 48px;
+  max-width:1280px;margin:0 auto;width:100%;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(232,0,45,0.2);
+  border:1px solid rgba(232,0,45,0.4);
+  color:var(--red);padding:5px 14px;
+  border-radius:20px;font-size:12px;font-weight:700;
+  margin-bottom:12px;
+}
+.hero h1{
+  font-family:'Nunito',sans-serif;
+  font-size:48px;font-weight:900;
+  color:var(--white);line-height:1.1;
+  margin-bottom:10px;
+  letter-spacing:-1px;
+}
+.hero h1 span{color:var(--yellow)}
+.hero-desc{font-size:16px;color:rgba(255,255,255,0.7);margin-bottom:20px}
+.hero-stats{display:flex;gap:24px}
+.hero-stat{text-align:center}
+.hero-stat .num{font-size:22px;font-weight:900;color:var(--yellow);font-family:'Nunito',sans-serif}
+.hero-stat .label{font-size:11px;color:rgba(255,255,255,0.5)}
+
+/* ─── Container ─────────────────────────────────────────────── */
+.container{max-width:1280px;margin:0 auto;padding:0 24px}
+
+/* ─── Promo Banner ──────────────────────────────────────────── */
+.promo-banner{
+  background:linear-gradient(90deg,var(--red),var(--red2));
+  border-radius:var(--radius);margin:20px 0;
+  padding:16px 24px;
+  display:flex;align-items:center;gap:16px;
+  color:var(--white);position:relative;overflow:hidden;
+}
+.promo-banner::before{
+  content:'';position:absolute;right:-30px;top:-30px;
+  width:150px;height:150px;
+  background:rgba(255,255,255,0.08);border-radius:50%;
+}
+.promo-icon{font-size:36px;flex-shrink:0}
+.promo-text{flex:1}
+.promo-text strong{display:block;font-size:16px;font-weight:800;margin-bottom:2px}
+.promo-text span{font-size:13px;opacity:0.85}
+.promo-code{
+  background:rgba(255,255,255,0.15);
+  border:1px dashed rgba(255,255,255,0.5);
+  border-radius:var(--radius-xs);padding:8px 14px;
+  font-family:'Nunito',sans-serif;font-size:18px;font-weight:900;
+  letter-spacing:2px;
+}
+
+/* ─── Category Tabs ─────────────────────────────────────────── */
+.categories{
+  display:flex;gap:8px;margin:20px 0 16px;
+  overflow-x:auto;padding-bottom:4px;
+}
+.cat-btn{
+  flex-shrink:0;
+  display:flex;align-items:center;gap:8px;
+  padding:10px 20px;
+  border-radius:50px;
+  border:2px solid var(--gray-4);
+  background:var(--white);color:var(--gray-1);
+  font-family:var(--font);font-size:14px;font-weight:700;
+  cursor:pointer;transition:all 0.2s;
+  white-space:nowrap;
+}
+.cat-btn:hover{border-color:var(--red);color:var(--red)}
+.cat-btn.active{
+  background:linear-gradient(135deg,var(--red),var(--red2));
+  border-color:var(--red);color:var(--white);
+  box-shadow:0 4px 12px rgba(232,0,45,0.25);
+}
+.cat-icon{font-size:18px}
+
+/* ─── Menu Grid ─────────────────────────────────────────────── */
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:16px;
+  padding-bottom:20px;
+}
+
+/* ─── Menu Card ─────────────────────────────────────────────── */
+.menu-card{
+  background:var(--white);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;
+  border:2px solid transparent;
+  transition:all 0.25s;
+  cursor:pointer;
+}
+.menu-card:hover{
+  box-shadow:var(--shadow-lg);
+  transform:translateY(-3px);
+  border-color:var(--gray-4);
+}
+.menu-card-img{
+  position:relative;height:170px;
+  background:#f0f0f0;
+  overflow:hidden;
+}
+.menu-card-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform 0.3s;
+}
+.menu-card:hover .menu-card-img img{transform:scale(1.04)}
+.menu-tag{
+  position:absolute;top:10px;left:10px;
+  background:var(--red);color:var(--white);
+  padding:3px 10px;border-radius:20px;
+  font-size:11px;font-weight:700;
+}
+.menu-badge{
+  position:absolute;top:10px;right:10px;
+  background:rgba(0,0,0,0.6);color:var(--white);
+  padding:3px 8px;border-radius:20px;
+  font-size:11px;font-weight:600;
+}
+.menu-card-body{padding:14px}
+.menu-name{font-size:15px;font-weight:800;margin-bottom:4px;line-height:1.3}
+.menu-desc{font-size:12px;color:var(--gray-2);margin-bottom:8px;line-height:1.5}
+
+/* Stars */
+.stars{
+  display:flex;align-items:center;gap:2px;margin-bottom:10px;
+}
+.star{color:var(--gray-4);font-size:13px}
+.star.filled{color:var(--yellow)}
+.star.half{color:var(--yellow)}
+.rating-count{font-size:11px;color:var(--gray-3);margin-left:4px}
+
+/* Price + Add */
+.menu-footer{
+  display:flex;align-items:center;justify-content:space-between;
+}
+.menu-price{font-size:20px;font-weight:900;color:var(--red);font-family:'Nunito',sans-serif}
+.menu-price .orig{font-size:12px;color:var(--gray-3);font-weight:500;text-decoration:line-through;margin-left:4px}
+.add-btn{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--red),var(--red2));
+  color:var(--white);border:none;
+  font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 10px rgba(232,0,45,0.3);
+  transition:all 0.2s;flex-shrink:0;
+}
+.add-btn:hover{transform:scale(1.1);box-shadow:0 5px 16px rgba(232,0,45,0.4)}
+.add-btn:active{transform:scale(0.95)}
+
+/* ─── Cart Drawer ──────────────────────────────────────────── */
+.cart-overlay{
+  position:fixed;inset:0;z-index:500;
+  background:rgba(0,0,0,0.5);
+  opacity:0;pointer-events:none;
+  transition:opacity 0.3s;
+}
+.cart-overlay.open{opacity:1;pointer-events:all}
+.cart-drawer{
+  position:fixed;top:0;right:0;bottom:0;z-index:501;
+  width:420px;max-width:95vw;
+  background:var(--white);
+  transform:translateX(100%);
+  transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);
+  display:flex;flex-direction:column;
+  box-shadow:-8px 0 32px rgba(0,0,0,0.2);
+}
+.cart-drawer.open{transform:translateX(0)}
+.cart-drawer-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 22px;
+  border-bottom:2px solid var(--gray-5);
+}
+.cart-drawer-head h2{font-size:18px;font-weight:800}
+.cart-close{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--gray-5);border:none;
+  font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background 0.2s;
+}
+.cart-close:hover{background:var(--gray-4)}
+.cart-count-badge{
+  background:var(--red);color:var(--white);
+  font-size:12px;font-weight:900;
+  padding:2px 8px;border-radius:20px;margin-left:6px;
+}
+
+/* Cart Empty */
+.cart-empty{
+  flex:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  color:var(--gray-3);padding:40px;
+}
+.cart-empty i{font-size:60px;margin-bottom:12px;opacity:0.3}
+.cart-empty p{font-size:15px;font-weight:600}
+
+/* Cart Items */
+.cart-items{
+  flex:1;overflow-y:auto;padding:16px 22px;
+  display:flex;flex-direction:column;gap:12px;
+}
+.cart-item{
+  display:flex;gap:12px;
+  padding:12px;
+  background:var(--gray-5);
+  border-radius:var(--radius-sm);
+  animation:slideIn 0.3s ease;
+}
+@keyframes slideIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+.cart-item-img{
+  width:60px;height:60px;border-radius:8px;
+  object-fit:cover;flex-shrink:0;background:#f0f0f0;
+}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-name{font-size:13px;font-weight:700;margin-bottom:2px}
+.cart-item-price{font-size:12px;color:var(--gray-2)}
+.cart-item-qty{
+  display:flex;align-items:center;gap:8px;margin-top:6px;
+}
+.qty-btn{
+  width:26px;height:26px;border-radius:50%;
+  border:1.5px solid var(--gray-4);
+  background:var(--white);color:var(--gray-1);
+  font-size:14px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.15s;font-weight:700;
+}
+.qty-btn:hover{border-color:var(--red);color:var(--red)}
+.qty-num{font-size:14px;font-weight:800;min-width:20px;text-align:center}
+.cart-item-total{font-size:14px;font-weight:800;color:var(--red);flex-shrink:0}
+
+/* Cart Summary */
+.cart-summary{
+  padding:16px 22px;
+  border-top:2px solid var(--gray-5);
+  background:var(--gray-5);
+}
+.summary-row{
+  display:flex;justify-content:space-between;
+  align-items:center;margin-bottom:8px;
+  font-size:14px;
+}
+.summary-row.total{
+  font-size:17px;font-weight:900;
+  padding-top:10px;
+  border-top:2px solid var(--gray-4);
+  margin-top:6px;
+}
+.summary-row .label{color:var(--gray-2)}
+.summary-row .val{font-weight:700}
+.delivery-fee-row .val{color:var(--red)}
+
+/* Address + Time */
+.cart-address{
+  padding:16px 22px;
+  border-top:1px solid var(--gray-5);
+}
+.address-row{
+  display:flex;gap:8px;margin-bottom:8px;
+}
+.address-input{
+  flex:1;padding:9px 12px;
+  border:1.5px solid var(--gray-4);border-radius:var(--radius-xs);
+  font-family:var(--font);font-size:13px;
+  outline:none;transition:border-color 0.2s;
+}
+.address-input:focus{border-color:var(--red)}
+.time-select{
+  padding:9px 12px;
+  border:1.5px solid var(--gray-4);border-radius:var(--radius-xs);
+  font-family:var(--font);font-size:13px;
+  outline:none;background:var(--white);
+  cursor:pointer;
+}
+.delivery-note{
+  font-size:11px;color:var(--gray-3);
+  display:flex;align-items:center;gap:4px;
+}
+
+/* Checkout Button */
+.checkout-btn{
+  width:100%;padding:14px;
+  background:linear-gradient(135deg,var(--red),var(--red2));
+  color:var(--white);border:none;
+  font-family:var(--font);font-size:16px;font-weight:800;
+  cursor:pointer;border-radius:0 0 0 0;
+  box-shadow:0 -4px 16px rgba(232,0,45,0.2);
+  transition:all 0.2s;
+}
+.checkout-btn:hover{filter:brightness(1.08)}
+.checkout-btn:disabled{background:var(--gray-4);cursor:not-allowed;filter:none}
+.checkout-btn-wrap{padding:0}
+
+/* ─── Order Confirmation ────────────────────────────────────── */
+.order-modal{
+  position:fixed;inset:0;z-index:600;
+  background:rgba(0,0,0,0.75);
+  display:none;align-items:center;justify-content:center;
+  backdrop-filter:blur(6px);
+}
+.order-modal.open{display:flex}
+.order-box{
+  background:var(--white);border-radius:var(--radius);
+  padding:36px 40px;
+  width:420px;max-width:95vw;
+  text-align:center;
+  box-shadow:var(--shadow-lg);
+  animation:orderPop 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes orderPop{from{opacity:0;transform:scale(0.7)}to{opacity:1;transform:scale(1)}}
+.order-icon{font-size:64px;margin-bottom:16px}
+.order-title{font-size:24px;font-weight:900;margin-bottom:6px;color:var(--dark)}
+.order-sub{font-size:14px;color:var(--gray-2);margin-bottom:20px;line-height:1.5}
+
+/* Countdown */
+.countdown-ring{
+  position:relative;width:120px;height:120px;
+  margin:0 auto 20px;
+}
+.countdown-ring svg{
+  transform:rotate(-90deg);
+  width:120px;height:120px;
+}
+.countdown-ring circle{
+  fill:none;stroke-width:8;stroke-linecap:round;
+}
+.countdown-bg{stroke:var(--gray-5)}
+.countdown-progress{stroke:var(--red);transition:stroke-dashoffset 1s linear}
+.countdown-num{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:32px;font-weight:900;font-family:'Nunito',sans-serif;color:var(--red);
+}
+.countdown-label{font-size:13px;color:var(--gray-3);margin-bottom:20px}
+
+/* Order Details */
+.order-details{
+  background:var(--gray-5);border-radius:var(--radius-sm);
+  padding:14px 18px;text-align:left;margin-bottom:20px;
+}
+.order-detail-row{display:flex;justify-content:space-between;padding:5px 0;font-size:13px}
+.order-detail-row strong{font-weight:700}
+.order-detail-row.total{font-size:15px;font-weight:900;border-top:1px solid var(--gray-4);padding-top:8px;margin-top:4px}
+
+/* Progress */
+.order-progress{
+  display:flex;align-items:center;justify-content:center;gap:0;
+  margin-bottom:20px;
+}
+.progress-step{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+}
+.step-dot{
+  width:28px;height:28px;border-radius:50%;
+  background:var(--gray-4);color:var(--white);
+  font-size:12px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;
+  transition:background 0.3s;
+}
+.step-dot.active{background:var(--red);box-shadow:0 0 12px rgba(232,0,45,0.4)}
+.step-dot.done{background:var(--red)}
+.step-label{font-size:10px;color:var(--gray-3);white-space:nowrap}
+.progress-line{
+  width:40px;height:3px;background:var(--gray-4);margin:0 4px;margin-bottom:18px;
+  transition:background 0.3s;
+}
+.progress-line.active{background:var(--red)}
+
+/* ─── Footer ────────────────────────────────────────────────── */
+.footer{
+  background:var(--dark);color:var(--white);
+  padding:40px 0 0;margin-top:40px;
+}
+.footer-grid{
+  max-width:1280px;margin:0 auto;padding:0 24px;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;
+  margin-bottom:32px;
+}
+.footer-brand{display:flex;align-items:center;gap:8px;font-family:'Nunito',sans-serif;font-size:22px;font-weight:900}
+.footer-brand .logo-text{color:var(--red)}
+.footer-brand .logo-sub{color:var(--yellow)}
+.footer-desc{font-size:13px;color:rgba(255,255,255,0.5);margin-top:10px;line-height:1.7}
+.footer-col h4{font-size:14px;font-weight:800;margin-bottom:14px;color:var(--white)}
+.footer-col a{
+  display:block;font-size:13px;color:rgba(255,255,255,0.5);
+  text-decoration:none;margin-bottom:8px;
+  transition:color 0.2s;
+}
+.footer-col a:hover{color:var(--yellow)}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.1);
+  padding:16px 24px;
+  max-width:1280px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:12px;color:rgba(255,255,255,0.4);
+}
+.footer-social{display:flex;gap:12px}
+.footer-social a{
+  width:32px;height:32px;border-radius:50%;
+  background:rgba(255,255,255,0.08);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,0.5);
+  text-decoration:none;transition:all 0.2s;
+  font-size:14px;
+}
+.footer-social a:hover{background:var(--red);color:var(--white)}
+
+/* ─── Toast ─────────────────────────────────────────────────── */
+.toast{
+  position:fixed;bottom:24px;left:50%;
+  transform:translateX(-50%) translateY(100px);
+  background:var(--dark);color:var(--white);
+  padding:12px 24px;border-radius:50px;
+  font-size:14px;font-weight:600;
+  z-index:9999;
+  display:flex;align-items:center;gap:8px;
+  box-shadow:var(--shadow-lg);
+  transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  white-space:nowrap;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast .icon{font-size:16px}
+
+/* ─── Responsive ─────────────────────────────────────────────── */
+@media(max-width:900px){
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .container{padding:0 14px}
+  .header{padding:0 14px}
+  .hero{height:220px}
+  .hero h1{font-size:32px}
+  .hero-content{padding:0 24px}
+  .hero-stats{gap:16px}
+  .hero-stat .num{font-size:18px}
+  .footer-grid{grid-template-columns:1fr;gap:20px}
+  .footer-bottom{flex-direction:column;gap:10px;text-align:center}
+  .menu-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .menu-card-img{height:140px}
+}
+
+/* Add button animation */
+@keyframes addPop{
+  0%{transform:scale(1)}
+  30%{transform:scale(1.3)}
+  60%{transform:scale(0.9)}
+  100%{transform:scale(1)}
+}
+.add-btn.pop{animation:addPop 0.35s ease}
+</style>
+</head>
+<body>
+
+<!-- ─── Header ───────────────────────────────────────────────── -->
+<header class="header">
+  <div class="logo">
+    <div class="logo-icon">🍔</div>
+    <span><span class="logo-text">Burger</span><span class="logo-sub">Hub</span></span>
+  </div>
+  <nav class="header-nav">
+    <a href="#">首页</a>
+    <a href="#">菜单</a>
+    <a href="#">优惠</a>
+    <a href="#">关于我们</a>
+  </nav>
+  <button class="cart-btn" onclick="toggleCart()">
+    🛒 购物车
+    <span class="cart-badge hidden" id="cartBadge">0</span>
+  </button>
+</header>
+
+<!-- ─── Hero ─────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🎉 新店开业 · 全场8折</div>
+    <h1>美味<span>汉堡</span><br>送到家</h1>
+    <p class="hero-desc">精选澳洲牛肉、新鲜蔬菜，每日现做，30分钟必达</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">4.8</div><div class="label">评分</div></div>
+      <div class="hero-stat"><div class="num">8K+</div><div class="label">月销</div></div>
+      <div class="hero-stat"><div class="num">30</div><div class="label">分钟送达</div></div>
+      <div class="hero-stat"><div class="num">¥0</div><div class="label">起送费</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Main Content ─────────────────────────────────────────── -->
+<div class="container">
+
+  <!-- Promo -->
+  <div class="promo-banner">
+    <div class="promo-icon">🎁</div>
+    <div class="promo-text">
+      <strong>新用户首单立减 ¥10</strong>
+      <span>满 ¥30 可用，有效期至本月底</span>
+    </div>
+    <div class="promo-code">NEWHUB10</div>
+  </div>
+
+  <!-- Categories -->
+  <div class="categories" id="categories">
+    <button class="cat-btn active" onclick="switchCat('burger', this)">
+      <span class="cat-icon">🍔</span> 汉堡
+    </button>
+    <button class="cat-btn" onclick="switchCat('pizza', this)">
+      <span class="cat-icon">🍕</span> 披萨
+    </button>
+    <button class="cat-btn" onclick="switchCat('sides', this)">
+      <span class="cat-icon">🍟</span> 小食
+    </button>
+    <button class="cat-btn" onclick="switchCat('drinks', this)">
+      <span class="cat-icon">🥤</span> 饮料
+    </button>
+  </div>
+
+  <!-- Menu Grid -->
+  <div class="menu-grid" id="menuGrid"></div>
+
+</div><!-- /container -->
+
+<!-- ─── Cart Drawer ─────────────────────────────────────────── -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-drawer-head">
+    <h2>🛒 我的购物车<span class="cart-count-badge" id="drawerCount">0</span></h2>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+
+  <!-- Empty State -->
+  <div class="cart-empty" id="cartEmpty">
+    <i>🛒</i>
+    <p>购物车空空如也</p>
+    <p style="font-size:12px;margin-top:4px;color:var(--gray-3)">快去挑选美食吧~</p>
+  </div>
+
+  <!-- Items -->
+  <div class="cart-items hidden" id="cartItems"></div>
+
+  <!-- Address & Time -->
+  <div class="cart-address hidden" id="cartAddress">
+    <div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--gray-1)">📍 配送信息</div>
+    <div class="address-row">
+      <input class="address-input" type="text" id="addressInput" placeholder="请输入详细地址（街道、门牌号）" value="科技园南区12栋301室">
+      <select class="time-select" id="timeSelect">
+        <option>立即配送</option>
+        <option>12:00 - 12:30</option>
+        <option>12:30 - 13:00</option>
+        <option>13:00 - 13:30</option>
+        <option>17:30 - 18:00</option>
+        <option>18:00 - 18:30</option>
+        <option>18:30 - 19:00</option>
+        <option>19:00 - 19:30</option>
+      </select>
+    </div>
+    <div class="delivery-note">
+      <span>⏱️</span> 预计送达时间可在上方选择
+    </div>
+  </div>
+
+  <!-- Summary -->
+  <div class="cart-summary hidden" id="cartSummary">
+    <div class="summary-row">
+      <span class="label">商品合计</span>
+      <span class="val" id="sumSubtotal">¥0</span>
+    </div>
+    <div class="summary-row delivery-fee-row">
+      <span class="label">配送费</span>
+      <span class="val" id="sumDelivery">¥0</span>
+    </div>
+    <div class="summary-row" style="color:var(--gray-2);font-size:12px">
+      <span class="label">优惠减免</span>
+      <span class="val" id="sumDiscount" style="color:var(--red)">-¥0</span>
+    </div>
+    <div class="summary-row total">
+      <span>合计</span>
+      <span style="color:var(--red);font-size:20px" id="sumTotal">¥0</span>
+    </div>
+  </div>
+
+  <!-- Checkout -->
+  <div class="checkout-btn-wrap hidden" id="checkoutWrap">
+    <button class="checkout-btn" onclick="placeOrder()">
+      🏃 去结算
+    </button>
+  </div>
+</div>
+
+<!-- ─── Order Modal ─────────────────────────────────────────── -->
+<div class="order-modal" id="orderModal">
+  <div class="order-box">
+    <div class="order-icon">🍔</div>
+    <div class="order-title">订单已确认！</div>
+    <div class="order-sub" id="orderMsg">厨房正在备餐中，好味道即将出发~</div>
+
+    <!-- Countdown Ring -->
+    <div class="countdown-ring">
+      <svg viewBox="0 0 120 120">
+        <circle class="countdown-bg" cx="60" cy="60" r="52" />
+        <circle class="countdown-progress" id="countdownCircle" cx="60" cy="60" r="52"
+          stroke-dasharray="326" stroke-dashoffset="0" />
+      </svg>
+      <div class="countdown-num" id="countdownNum">15</div>
+    </div>
+    <div class="countdown-label">订单确认倒计时（秒）</div>
+
+    <!-- Progress Steps -->
+    <div class="order-progress">
+      <div class="progress-step">
+        <div class="step-dot active" id="step1">✓</div>
+        <div class="step-label">已接单</div>
+      </div>
+      <div class="progress-line" id="line1"></div>
+      <div class="progress-step">
+        <div class="step-dot" id="step2">2</div>
+        <div class="step-label">备餐中</div>
+      </div>
+      <div class="progress-line" id="line2"></div>
+      <div class="progress-step">
+        <div class="step-dot" id="step3">3</div>
+        <div class="step-label">配送中</div>
+      </div>
+      <div class="progress-line" id="line3"></div>
+      <div class="progress-step">
+        <div class="step-dot" id="step4">4</div>
+        <div class="step-label">已送达</div>
+      </div>
+    </div>
+
+    <!-- Order Details -->
+    <div class="order-details" id="orderDetails"></div>
+
+    <button class="checkout-btn" onclick="closeOrderModal()" style="border-radius:var(--radius-sm)">
+      完成
+    </button>
+  </div>
+</div>
+
+<!-- ─── Toast ───────────────────────────────────────────────── -->
+<div class="toast" id="toast">
+  <span class="icon">✅</span>
+  <span id="toastMsg">已添加到购物车</span>
+</div>
+
+<!-- ─── Footer ─────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">
+        <span class="logo-text">Burger</span><span class="logo-sub">Hub</span>
+      </div>
+      <p class="footer-desc">BurgerHub 成立于2020年，专注为城市年轻人提供高品质快餐配送服务。我们坚持选用新鲜食材，每日现做，让每一份汉堡都充满匠心。</p>
+    </div>
+    <div class="footer-col">
+      <h4>快速链接</h4>
+      <a href="#">关于我们</a>
+      <a href="#">全部菜单</a>
+      <a href="#">最新活动</a>
+      <a href="#">企业订餐</a>
+    </div>
+    <div class="footer-col">
+      <h4>帮助支持</h4>
+      <a href="#">常见问题</a>
+      <a href="#">配送说明</a>
+      <a href="#">退款政策</a>
+      <a href="#">联系客服</a>
+    </div>
+    <div class="footer-col">
+      <h4>联系我们</h4>
+      <a href="#">📞 400-888-9999</a>
+      <a href="#">📧 hello@burgerhub.com</a>
+      <a href="#">📍 深圳市南山区科技园</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 BurgerHub. All rights reserved. 粤ICP备12345678号</span>
+    <div class="footer-social">
+      <a href="#">📘</a>
+      <a href="#">📸</a>
+      <a href="#">🐦</a>
+      <a href="#">📺</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// MENU DATA
+// ═══════════════════════════════════════════════════════════
+const menuData = {
+  burger: [
+    { id:'b1',  name:'经典牛肉汉堡',   desc:'双层澳洲牛肉饼+生菜+番茄+特制酱', img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop', price:28, orig:36, tag:'招牌', rating:4.8, reviews:1284, spicy:false },
+    { id:'b2',  name:'双层芝士牛肉堡', desc:'双层牛肉+进口车达奶酪+培根',    img:'https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=400&h=300&fit=crop', price:35, orig:45, tag:'热销', rating:4.9, reviews:2156, spicy:false },
+    { id:'b3',  name:'香辣鸡腿汉堡',   desc:'酥脆鸡腿排+墨西哥辣椒+辣味酱',   img:'https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=400&h=300&fit=crop', price:26, orig:32, tag:null,  rating:4.6, reviews:876,  spicy:true  },
+    { id:'b4',  name:'素食蘑菇汉堡',   desc:'香煎蘑菇+牛油果泥+芝麻菜',       img:'https://images.unsplash.com/photo-1520072959219-c595dc870360?w=400&h=300&fit=crop', price:25, orig:32, tag:'新品', rating:4.7, reviews:342,  spicy:false },
+    { id:'b5',  name:'BBQ烟熏牛肉堡',  desc:'慢烤烟熏牛肉+脆洋葱圈+BBQ酱',   img:'https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=400&h=300&fit=crop', price:38, orig:48, tag:null,  rating:4.7, reviews:654,  spicy:false },
+    { id:'b6',  name:'照烧鸡肉汉堡',   desc:'日式照烧酱+嫩滑鸡胸+黄瓜',       img:'https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&h=300&fit=crop', price:28, orig:35, tag:'新品', rating:4.5, reviews:412,  spicy:false },
+    { id:'b7',  name:'三层巨无霸',       desc:'三层牛肉饼+三色芝士+培根+鸡蛋', img:'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=400&h=300&fit=crop', price:48, orig:62, tag:'巨无霸', rating:4.9, reviews:3241, spicy:false },
+    { id:'b8',  name:'川辣牛肉汉堡',    desc:'麻辣牛肉+四川花椒+泡菜',          img:'https://images.unsplash.com/photo-1594212699903-ec8a378eca2f?w=400&h=300&fit=crop', price:32, orig:40, tag:'辣', rating:4.8, reviews:567,  spicy:true  },
+  ],
+  pizza: [
+    { id:'p1',  name:'意大利经典玛格丽特', desc:'新鲜番茄酱+马苏里拉+罗勒',     img:'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&h=300&fit=crop', price:45, orig:58, tag:'经典', rating:4.7, reviews:876,  spicy:false },
+    { id:'p2',  name:'超级至尊披萨',       desc:'意大利香肠+蘑菇+青椒+橄榄',    img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&h=300&fit=crop', price:68, orig:88, tag:'热销', rating:4.9, reviews:2341, spicy:false },
+    { id:'p3',  name:'BBQ鸡肉披萨',       desc:'烤鸡肉+红洋葱+香菜+BBQ酱',     img:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=300&fit=crop', price:58, orig:72, tag:null,  rating:4.6, reviews:654,  spicy:false },
+    { id:'p4',  name:'海鲜至尊披萨',       desc:'虾仁+鱿鱼+青口+番茄酱',         img:'https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?w=400&h=300&fit=crop', price:78, orig:98, tag:'新品', rating:4.8, reviews:432,  spicy:false },
+    { id:'p5',  name:'双层芝士披萨',       desc:'马苏里拉+帕玛森+蓝纹奶酪',      img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&h=300&fit=crop', price:55, orig:68, tag:null,  rating:4.5, reviews:321,  spicy:false },
+    { id:'p6',  name:'夏威夷风情披萨',     desc:'菠萝+火腿+马苏里拉',            img:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=300&fit=crop', price:52, orig:65, tag:null,  rating:4.4, reviews:987,  spicy:false },
+  ],
+  sides: [
+    { id:'s1',  name:'美式粗薯条',        desc:'外酥里嫩，撒海盐，配番茄酱',     img:'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&h=300&fit=crop', price:12, orig:16, tag:'热销', rating:4.7, reviews:3421, spicy:false },
+    { id:'s2',  name:'芝士薯条',          desc:'淋上浓郁车达奶酪酱的黄金薯条',   img:'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=400&h=300&fit=crop', price:16, orig:22, tag:null,  rating:4.8, reviews:1876, spicy:false },
+    { id:'s3',  name:'洋葱圈',            desc:'金黄酥脆，配酸奶油酱',           img:'https://images.unsplash.com/photo-1599972896309-0c8d2f0f66a2?w=400&h=300&fit=crop', price:14, orig:18, tag:null,  rating:4.5, reviews:654,  spicy:false },
+    { id:'s4',  name:'鸡块（6块）',        desc:'香嫩鸡胸肉块，配甜辣酱',         img:'https://images.unsplash.com/photo-1562967914-608f82629710?w=400&h=300&fit=crop', price:18, orig:24, tag:null,  rating:4.6, reviews:1234, spicy:false },
+    { id:'s5',  name:'鸡翅（8只）',        desc:'蜜糖辣味鸡翅，撒白芝麻',         img:'https://images.unsplash.com/photo-1608039755401-742074f0548d?w=400&h=300&fit=crop', price:22, orig:28, tag:'新品', rating:4.9, reviews:876,  spicy:false },
+    { id:'s6',  name:'玉米片拼盘',         desc:'自制玉米片+莎莎酱+酸奶油',      img:'https://images.unsplash.com/photo-1600891964092-4316c288032e?w=400&h=300&fit=crop', price:16, orig:20, tag:null,  rating:4.4, reviews:432,  spicy:false },
+  ],
+  drinks: [
+    { id:'d1',  name:'可口可乐（经典）',  desc:'330ml 经典原味',               img:'https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=400&h=300&fit=crop', price:6,  orig:10, tag:'热销', rating:4.8, reviews:4321, spicy:false },
+    { id:'d2',  name:'柠檬冰红茶',        desc:'现泡红茶+新鲜柠檬，冰爽解腻',   img:'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&h=300&fit=crop', price:10, orig:14, tag:null,  rating:4.6, reviews:1234, spicy:false },
+    { id:'d3',  name:'鲜榨橙汁',          desc:'2个鲜橙现榨，不加水不加糖',    img:'https://images.unsplash.com/photo-1534353473418-4cfa6c56fd38?w=400&h=300&fit=crop', price:14, orig:18, tag:'鲜榨', rating:4.9, reviews:654,  spicy:false },
+    { id:'d4',  name:'草莓奶昔',          desc:'新鲜草莓+进口牛奶+淡奶油',      img:'https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=400&h=300&fit=crop', price:18, orig:24, tag:null,  rating:4.7, reviews:876,  spicy:false },
+    { id:'d5',  name:'港式冻柠茶',        desc:'经典港式风味，冰凉清甜',        img:'https://images.unsplash.com/photo-1558857566-bc4b7809a96b?w=400&h=300&fit=crop', price:12, orig:16, tag:null,  rating:4.5, reviews:543,  spicy:false },
+    { id:'d6',  name:'矿泉水',            desc:'550ml 纯净水',                 img:'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=400&h=300&fit=crop', price:4,  orig:6,  tag:null,  rating:4.2, reviews:234,  spicy:false },
+  ]
+};
+
+// ═══════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════
+let cart = []; // { id, name, price, qty, img }
+let currentCat = 'burger';
+const DELIVERY_THRESHOLD = 30;  // 满30免配送费
+const DELIVERY_FEE = 5;
+const DISCOUNT_CODE = 'NEWHUB10';
+let discountApplied = false;
+let discountAmount = 0;
+
+// ═══════════════════════════════════════════════════════════
+// STARS
+// ═══════════════════════════════════════════════════════════
+function renderStars(rating) {
+  const full = Math.floor(rating);
+  const half = rating % 1 >= 0.5;
+  let html = '';
+  for (let i = 0; i < 5; i++) {
+    if (i < full) html += '<span class="star filled">★</span>';
+    else if (i === full && half) html += '<span class="star half">⭐</span>';
+    else html += '<span class="star">☆</span>';
+  }
+  return html;
+}
+
+// ═══════════════════════════════════════════════════════════
+// RENDER MENU
+// ═══════════════════════════════════════════════════════════
+function renderMenu() {
+  const grid = document.getElementById('menuGrid');
+  const items = menuData[currentCat] || [];
+  grid.innerHTML = items.map(item => `
+    <div class="menu-card">
+      <div class="menu-card-img">
+        <img src="${item.img}" alt="${item.name}" loading="lazy"
+          onerror="this.style.display='none';this.parentElement.style.background='#f0e0d0'">
+        ${item.tag ? `<span class="menu-tag">${item.spicy?'🌶️'+item.tag:item.tag}</span>` : ''}
+        ${item.spicy ? '<span class="menu-badge">🌶️ 辣</span>' : ''}
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-name">${item.name}</div>
+        <div class="menu-desc">${item.desc}</div>
+        <div class="stars">
+          ${renderStars(item.rating)}
+          <span class="rating-count">${item.rating} (${item.reviews.toLocaleString()})</span>
+        </div>
+        <div class="menu-footer">
+          <div>
+            <span class="menu-price">¥${item.price}</span>
+            ${item.orig > item.price ? `<span class="orig">¥${item.orig}</span>` : ''}
+          </div>
+          <button class="add-btn" onclick="addToCart('${item.id}')" title="加入购物车">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════════════════════════════════════
+// CATEGORY SWITCH
+// ═══════════════════════════════════════════════════════════
+function switchCat(cat, btn) {
+  currentCat = cat;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMenu();
+}
+
+// ═══════════════════════════════════════════════════════════
+// CART
+// ═══════════════════════════════════════════════════════════
+function addToCart(id) {
+  const allItems = Object.values(menuData).flat();
+  const item = allItems.find(i => i.id === id);
+  if (!item) return;
+
+  const existing = cart.find(c => c.id === id);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ id: item.id, name: item.name, price: item.price, qty: 1, img: item.img });
+  }
+  updateCart();
+  showToast(`${item.name} 已加入购物车 ✅`);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  updateCart();
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(c => c.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) { removeFromCart(id); return; }
+  updateCart();
+}
+
+function updateCart() {
+  const totalItems = cart.reduce((s, c) => s + c.qty, 0);
+  const subtotal = cart.reduce((s, c) => s + c.price * c.qty, 0);
+
+  // Badge
+  const badge = document.getElementById('cartBadge');
+  if (totalItems > 0) {
+    badge.textContent = totalItems;
+    badge.classList.remove('hidden');
+  } else {
+    badge.classList.add('hidden');
+  }
+
+  // Drawer count
+  document.getElementById('drawerCount').textContent = totalItems;
+
+  // Empty / items
+  const emptyEl = document.getElementById('cartEmpty');
+  const itemsEl = document.getElementById('cartItems');
+  const addrEl = document.getElementById('cartAddress');
+  const summaryEl = document.getElementById('cartSummary');
+  const checkoutEl = document.getElementById('checkoutWrap');
+
+  if (cart.length === 0) {
+    emptyEl.classList.remove('hidden');
+    itemsEl.classList.add('hidden');
+    addrEl.classList.add('hidden');
+    summaryEl.classList.add('hidden');
+    checkoutEl.classList.add('hidden');
+    return;
+  }
+
+  emptyEl.classList.add('hidden');
+  itemsEl.classList.remove('hidden');
+  addrEl.classList.remove('hidden');
+  summaryEl.classList.remove('hidden');
+  checkoutEl.classList.remove('hidden');
+
+  itemsEl.innerHTML = cart.map(c => `
+    <div class="cart-item">
+      <img class="cart-item-img" src="${c.img}" alt="${c.name}"
+        onerror="this.style.display='none'">
+      <div class="cart-item-info">
+        <div class="cart-item-name">${c.name}</div>
+        <div class="cart-item-price">¥${c.price} / 份</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changeQty('${c.id}',-1)">−</button>
+          <span class="qty-num">${c.qty}</span>
+          <button class="qty-btn" onclick="changeQty('${c.id}',1)">+</button>
+        </div>
+      </div>
+      <div class="cart-item-total">¥${(c.price * c.qty).toFixed(0)}</div>
+    </div>
+  `).join('');
+
+  // Delivery fee logic
+  const deliveryFee = subtotal >= DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
+  discountAmount = discountApplied ? Math.min(subtotal * 0.2, 10) : 0;
+  const total = subtotal + deliveryFee - discountAmount;
+
+  document.getElementById('sumSubtotal').textContent = `¥${subtotal.toFixed(1)}`;
+  document.getElementById('sumDelivery').textContent =
+    deliveryFee === 0 ? '免费' : `¥${deliveryFee}`;
+  document.getElementById('sumDiscount').textContent = `-¥${discountAmount.toFixed(1)}`;
+  document.getElementById('sumTotal').textContent = `¥${total.toFixed(1)}`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// CART DRAWER TOGGLE
+// ═══════════════════════════════════════════════════════════
+function toggleCart() {
+  const drawer = document.getElementById('cartDrawer');
+  const overlay = document.getElementById('cartOverlay');
+  drawer.classList.toggle('open');
+  overlay.classList.toggle('open');
+  // Lock body scroll
+  document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : '';
+}
+
+// ═══════════════════════════════════════════════════════════
+// PLACE ORDER
+// ═══════════════════════════════════════════════════════════
+function placeOrder() {
+  const addr = document.getElementById('addressInput').value.trim();
+  const time = document.getElementById('timeSelect').value;
+  if (!addr) { showToast('请填写配送地址', 'warn'); return; }
+  if (cart.length === 0) { showToast('购物车为空', 'warn'); return; }
+
+  toggleCart();
+  openOrderModal();
+}
+
+let countdownInterval = null;
+let orderCountdown = 15;
+
+function openOrderModal() {
+  const modal = document.getElementById('orderModal');
+  modal.classList.add('open');
+
+  const subtotal = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  const deliveryFee = subtotal >= DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
+  const total = subtotal + deliveryFee - discountAmount;
+  const totalItems = cart.reduce((s, c) => s + c.qty, 0);
+  const time = document.getElementById('timeSelect').value;
+  const addr = document.getElementById('addressInput').value;
+
+  // Build order details
+  const detailsEl = document.getElementById('orderDetails');
+  detailsEl.innerHTML = `
+    ${cart.map(c => `
+      <div class="order-detail-row">
+        <span>${c.name} × ${c.qty}</span>
+        <strong>¥${(c.price * c.qty).toFixed(1)}</strong>
+      </div>
+    `).join('')}
+    <div class="order-detail-row">
+      <span>配送地址</span>
+      <strong>${addr}</strong>
+    </div>
+    <div class="order-detail-row">
+      <span>期望时间</span>
+      <strong>${time}</strong>
+    </div>
+    <div class="order-detail-row total">
+      <span>实付金额</span>
+      <span style="color:var(--red)">¥${total.toFixed(1)}</span>
+    </div>
+  `;
+
+  // Reset countdown
+  orderCountdown = 15;
+  document.getElementById('countdownNum').textContent = orderCountdown;
+  const circle = document.getElementById('countdownCircle');
+  const circumference = 326; // 2 * PI * 52
+  circle.style.strokeDashoffset = '0';
+
+  // Reset progress steps
+  ['step1','step2','step3','step4'].forEach((id, i) => {
+    const el = document.getElementById(id);
+    el.classList.remove('active','done');
+    if (i === 0) el.classList.add('active');
+    el.textContent = '✓✓✗'[i] || (i+1);
+  });
+  ['line1','line2','line3'].forEach(id => {
+    document.getElementById(id).classList.remove('active');
+  });
+
+  // Animate progress steps
+  clearInterval(countdownInterval);
+  countdownInterval = setInterval(() => {
+    orderCountdown--;
+    document.getElementById('countdownNum').textContent = orderCountdown;
+
+    // Circle progress
+    const progress = (15 - orderCountdown) / 15;
+    circle.style.strokeDashoffset = (circumference * progress).toFixed(1);
+
+    // Steps: at 15->10=step2, 10->5=step3, 5->0=step4
+    if (orderCountdown === 10) {
+      document.getElementById('step2').classList.add('active');
+      document.getElementById('line1').classList.add('active');
+      document.getElementById('step1').classList.add('done');
+      document.getElementById('step1').textContent = '✓';
+      document.getElementById('step2').textContent = '✓';
+    }
+    if (orderCountdown === 5) {
+      document.getElementById('step3').classList.add('active');
+      document.getElementById('line2').classList.add('active');
+      document.getElementById('step2').classList.add('done');
+      document.getElementById('step3').textContent = '✓';
+    }
+    if (orderCountdown === 0) {
+      clearInterval(countdownInterval);
+      document.getElementById('step4').classList.add('active');
+      document.getElementById('line3').classList.add('active');
+      document.getElementById('step3').classList.add('done');
+      document.getElementById('step4').textContent = '✓';
+      document.getElementById('orderMsg').textContent = '🎉 订单已送达！感谢您的惠顾~';
+      // Confetti-like celebration
+      document.querySelector('.order-box').style.animation = 'orderPop 0.5s ease 3';
+    }
+  }, 1000);
+}
+
+function closeOrderModal() {
+  clearInterval(countdownInterval);
+  document.getElementById('orderModal').classList.remove('open');
+  // Clear cart
+  cart = [];
+  discountApplied = false;
+  updateCart();
+  showToast('感谢下单，祝您用餐愉快！🍔');
+}
+
+// ═══════════════════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════════════════
+function showToast(msg, type='ok') {
+  const toast = document.getElementById('toast');
+  const icons = { ok:'✅', warn:'⚠️', err:'❌' };
+  document.getElementById('toastMsg').textContent = msg;
+  toast.querySelector('.icon').textContent = icons[type] || '✅';
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+// ═══════════════════════════════════════════════════════════
+// ADD BUTTON ANIMATION
+// ═══════════════════════════════════════════════════════════
+document.addEventListener('click', e => {
+  if (e.target.classList.contains('add-btn')) {
+    e.target.classList.add('pop');
+    setTimeout(() => e.target.classList.remove('pop'), 350);
+  }
+});
+
+// ═══════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════
+renderMenu();
+updateCart();
+
+// Keyboard: Escape closes cart/modal
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeOrderModal();
+    if (document.getElementById('cartDrawer').classList.contains('open')) toggleCart();
+  }
+});
+</script>
+</body>
+</html>
